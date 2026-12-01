@@ -17,13 +17,13 @@ const optionalNonEmpty = z.preprocess(
 
 const envSchema = z.object({
   NODE_ENV: z.enum(["development", "test", "production"]).default("development"),
-  PORT: z.coerce.number().int().min(1).max(65535).default(4000),
+  PORT: z.coerce.number().int().min(1).max(65535).default(5000),
   MONGODB_URI: z.string().min(1).default("mongodb://127.0.0.1:27017/boutique_store"),
   JWT_SECRET: z.preprocess(
     (value) => (value === "" || value === exampleJwtSecret ? undefined : value),
     z.string().min(32, "JWT_SECRET must be at least 32 characters").optional(),
   ),
-  FRONTEND_ORIGINS: z.string().default("http://localhost:5173"),
+  FRONTEND_ORIGINS: z.string().default("http://localhost:3000,http://localhost:5174"),
   STORE_NAME: z.string().min(1).default("My Boutique"),
   STORE_DESCRIPTION: z.string().default(""),
   STORE_EMAIL: optionalNonEmpty.pipe(z.string().email().optional()),
