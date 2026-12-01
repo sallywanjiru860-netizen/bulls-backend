@@ -84,6 +84,7 @@ mediaRouter.get(
     response.set({
       "Cache-Control": "public, max-age=31536000, immutable",
       "Content-Type": contentType,
+      "Cross-Origin-Resource-Policy": "cross-origin",
       "X-Content-Type-Options": "nosniff",
     });
     bucket.openDownloadStream(id).on("error", (error) => response.destroy(error)).pipe(response);
