@@ -6,7 +6,7 @@ import { z } from "zod";
 
 const backendRoot = resolve(__dirname, "../../");
 const persistedJwtSecretPath = resolve(backendRoot, ".jwt-secret");
-const exampleJwtSecret = "replace-this-with-a-random-secret-at-least-32-characters";
+const exampleJwtSecret = "82a6d1cbf7e4a0c9190da393791388160567c836a526eacb70f96951e9e2e504";
 
 dotenv.config({ path: resolve(backendRoot, ".env") });
 
@@ -23,7 +23,11 @@ const envSchema = z.object({
     (value) => (value === "" || value === exampleJwtSecret ? undefined : value),
     z.string().min(32, "JWT_SECRET must be at least 32 characters").optional(),
   ),
-  FRONTEND_ORIGINS: z.string().default("http://localhost:3000,http://localhost:5174"),
+  FRONTEND_ORIGINS: z
+    .string()
+    .default(
+      "http://localhost:3000,http://localhost:5174,https://bulls-empire.pxxl.click",
+    ),
   STORE_NAME: z.string().min(1).default("My Boutique"),
   STORE_DESCRIPTION: z.string().default(""),
   STORE_EMAIL: optionalNonEmpty.pipe(z.string().email().optional()),
