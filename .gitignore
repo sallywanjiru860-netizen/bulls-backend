@@ -1,0 +1,6 @@
+node_modules/
+dist/
+.env
+.jwt-secret
+coverage/
+npm-debug.log*

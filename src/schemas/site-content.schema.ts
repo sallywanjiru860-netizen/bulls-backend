@@ -1,0 +1,97 @@
+import { z } from "zod";
+import { siteImageReferenceSchema } from "./uploaded-media.schema.js";
+
+const contentSectionSchema = z.object({
+  heading: z.string().trim().min(1).max(160),
+  body: z.string().trim().min(1).max(5000),
+});
+
+const contentPageSchema = z.object({
+  eyebrow: z.string().trim().max(120),
+  title: z.string().trim().min(1).max(160),
+  intro: z.string().trim().max(2000),
+  imageUrl: siteImageReferenceSchema,
+  sections: z.array(contentSectionSchema).max(20),
+});
+
+export const siteContentSchema = z.object({
+  branding: z.object({
+    tagline: z.string().trim().max(120),
+    logoUrl: siteImageReferenceSchema,
+    primaryColor: z.string().regex(/^#[\da-f]{6}$/i),
+    accentColor: z.string().regex(/^#[\da-f]{6}$/i),
+  }),
+  images: z.object({
+    hero: siteImageReferenceSchema,
+    heroImages: z.array(
+      siteImageReferenceSchema.refine((value) => value.length > 0, "Hero images cannot be empty."),
+    ).max(12).default([]),
+    story: siteImageReferenceSchema,
+    footer: siteImageReferenceSchema,
+    footerImages: z.array(
+      siteImageReferenceSchema.refine((value) => value.length > 0, "Footer images cannot be empty."),
+    ).max(12).default([]),
+  }),
+  home: z.object({
+    heroEyebrow: z.string().trim().max(120),
+    heroTitle: z.string().trim().max(120),
+    heroAccent: z.string().trim().max(80),
+    heroEnding: z.string().trim().max(120),
+    heroPrimaryCta: z.string().trim().max(80),
+    heroSecondaryCta: z.string().trim().max(80),
+    spotlightLabel: z.string().trim().max(80),
+    spotlightEmptyTitle: z.string().trim().max(120),
+    spotlightEmptyText: z.string().trim().max(500),
+    categoriesEyebrow: z.string().trim().max(120),
+    categoriesTitle: z.string().trim().max(160),
+    featuredEyebrow: z.string().trim().max(120),
+    featuredTitle: z.string().trim().max(160),
+    featuredEmptyTitle: z.string().trim().max(160),
+    featuredEmptyText: z.string().trim().max(500),
+    storyEyebrow: z.string().trim().max(120),
+    storyTitle: z.string().trim().max(160),
+    storyText: z.string().trim().max(500),
+    storyCardTitle: z.string().trim().max(120),
+    storyCardText: z.string().trim().max(500),
+    differenceEyebrow: z.string().trim().max(120),
+    differenceTitle: z.string().trim().max(120),
+    differenceAccent: z.string().trim().max(120),
+    differenceItems: z.array(contentSectionSchema).length(3),
+    closingEyebrow: z.string().trim().max(120),
+    closingTitle: z.string().trim().max(120),
+    closingAccent: z.string().trim().max(120),
+    closingCta: z.string().trim().max(80),
+    shopEyebrow: z.string().trim().max(120),
+    shopTitle: z.string().trim().max(160),
+    shopText: z.string().trim().max(500),
+    shopSearchText: z.string().trim().max(500),
+    shopCategoryText: z.string().trim().max(500),
+    shopLoadMore: z.string().trim().max(80),
+    shopSearchEmptyTitle: z.string().trim().max(160),
+    shopSearchEmptyText: z.string().trim().max(500),
+    shopCategoryEmptyTitle: z.string().trim().max(160),
+    shopCategoryEmptyText: z.string().trim().max(500),
+    shopEmptyTitle: z.string().trim().max(160),
+    shopEmptyText: z.string().trim().max(500),
+    categoriesEmptyTitle: z.string().trim().max(160),
+    categoriesEmptyText: z.string().trim().max(500),
+  }),
+  footer: z.object({
+    aboutText: z.string().trim().max(500),
+    exploreTitle: z.string().trim().max(80),
+    contactTitle: z.string().trim().max(80),
+    helpTitle: z.string().trim().max(80),
+    connectedTitle: z.string().trim().max(80),
+    connectedText: z.string().trim().max(500),
+    closingText: z.string().trim().max(160),
+  }),
+  pages: z.object({
+    about: contentPageSchema,
+    faq: contentPageSchema,
+    deliveryReturns: contentPageSchema,
+    privacy: contentPageSchema,
+    terms: contentPageSchema,
+    contact: contentPageSchema,
+    categories: contentPageSchema,
+  }),
+});
