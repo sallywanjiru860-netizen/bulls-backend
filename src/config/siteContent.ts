@@ -21,6 +21,7 @@ export interface SiteContent {
   images: {
     hero: string;
     heroImages: string[];
+    shopHero: string;
     story: string;
     footer: string;
     footerImages: string[];
@@ -88,7 +89,7 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
     primaryColor: "#211d19",
     accentColor: "#f0b64d",
   },
-  images: { hero: "", heroImages: [], story: "", footer: "", footerImages: [] },
+  images: { hero: "", heroImages: [], shopHero: "", story: "", footer: "", footerImages: [] },
   home: {
     heroEyebrow: "A little more you, every day",
     heroTitle: "Find your",

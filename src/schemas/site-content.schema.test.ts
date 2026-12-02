@@ -50,6 +50,16 @@ test("footer image galleries accept up to 12 images and preserve legacy single-i
   assert.equal(siteContentSchema.safeParse(legacy).success, true);
 });
 
+test("shop hero image accepts uploaded media and defaults for legacy content", () => {
+  const legacy = structuredClone(DEFAULT_SITE_CONTENT);
+  delete (legacy.images as Partial<typeof legacy.images>).shopHero;
+  assert.equal(siteContentSchema.parse(legacy).images.shopHero, "");
+
+  const uploaded = structuredClone(DEFAULT_SITE_CONTENT);
+  uploaded.images.shopHero = "/api/media/0123456789abcdef01234567";
+  assert.equal(siteContentSchema.safeParse(uploaded).success, true);
+});
+
 test("product images accept uploaded media URLs", () => {
   const product = createProductSchema.safeParse({
     name: "Sample product",

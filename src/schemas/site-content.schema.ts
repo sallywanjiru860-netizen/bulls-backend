@@ -26,6 +26,7 @@ export const siteContentSchema = z.object({
     heroImages: z.array(
       siteImageReferenceSchema.refine((value) => value.length > 0, "Hero images cannot be empty."),
     ).max(12).default([]),
+    shopHero: siteImageReferenceSchema.default(""),
     story: siteImageReferenceSchema,
     footer: siteImageReferenceSchema,
     footerImages: z.array(
