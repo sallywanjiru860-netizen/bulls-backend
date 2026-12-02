@@ -7,6 +7,7 @@ import { z } from "zod";
 const backendRoot = resolve(__dirname, "../../");
 const persistedJwtSecretPath = resolve(backendRoot, ".jwt-secret");
 const exampleJwtSecret = "82a6d1cbf7e4a0c9190da393791388160567c836a526eacb70f96951e9e2e504";
+const hostedAdminOrigin = "https://bulls-admin.pxxl.click";
 
 dotenv.config({ path: resolve(backendRoot, ".env") });
 
@@ -26,7 +27,7 @@ const envSchema = z.object({
   FRONTEND_ORIGINS: z
     .string()
     .default(
-      "http://localhost:3000,http://localhost:5174,https://bulls-empire.pxxl.click,https://bulls-admin.pxxl.click",
+      `http://localhost:3000,http://localhost:5174,https://bulls-empire.pxxl.click,${hostedAdminOrigin}`,
     ),
   STORE_NAME: z.string().min(1).default("My Boutique"),
   STORE_DESCRIPTION: z.string().default(""),
@@ -97,9 +98,14 @@ if (!result.success) {
 
 export const env = {
   ...result.data,
-  frontendOrigins: result.data.FRONTEND_ORIGINS.split(",")
-    .map((origin) => origin.trim())
-    .filter(Boolean),
+  frontendOrigins: [
+    ...new Set([
+      ...result.data.FRONTEND_ORIGINS.split(",")
+        .map((origin) => origin.trim())
+        .filter(Boolean),
+      hostedAdminOrigin,
+    ]),
+  ],
 };
 
 export function requireJwtSecret(): string {
