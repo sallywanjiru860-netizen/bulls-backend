@@ -26,7 +26,7 @@ const envSchema = z.object({
   FRONTEND_ORIGINS: z
     .string()
     .default(
-      "http://localhost:3000,http://localhost:5174,https://bulls-empire.pxxl.click",
+      "http://localhost:3000,http://localhost:5174,https://bulls-empire.pxxl.click,https://bulls-admin.pxxl.click",
     ),
   STORE_NAME: z.string().min(1).default("My Boutique"),
   STORE_DESCRIPTION: z.string().default(""),
